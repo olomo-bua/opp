@@ -137,6 +137,7 @@ def main():
     for a in ('opps', 'packs', 'qs', 'costs', 'keys', 'out'): ap.add_argument('--' + a, required=True)
     ap.add_argument('--drive-ids')
     ap.add_argument('--progress', help='00_Application_Progress.xlsx (staged copy); optional')
+    ap.add_argument('--packcheck', help='pack_check.json from tools/pack_check.py; optional')
     a = ap.parse_args()
     opps = json.load(open(a.opps, encoding='utf-8'))
     packs = {k: [f[0] if isinstance(f, list) else f for f in v] for k, v in json.load(open(a.packs, encoding='utf-8')).items()}
@@ -147,6 +148,7 @@ def main():
     qm = make_qs_matcher(qs); folders = sorted(packs)
     from progress import read_progress, key as pkey
     prog = read_progress(a.progress) if a.progress else {}
+    pchk = json.load(open(a.packcheck, encoding='utf-8')) if a.packcheck and os.path.exists(a.packcheck) else {}
 
     def place_cost(o, qi):
         key = None
@@ -172,7 +174,7 @@ def main():
         qi = qm(o['u'], o['c'])
         if qi < 0: unlinked.append(o['u'])
         cst = place_cost(o, qi)
-        x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), prog=prog.get(pkey(o), {}), supfirst=supervisor_first(o), **folder_info(o))
+        x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), prog=prog.get(pkey(o), {}), pchk=pchk.get(pkey(o)), supfirst=supervisor_first(o), **folder_info(o))
         tp, tn = topic_score(o); fs, fn = funding_score(o, x['stip']); x.update(sc_topic=tp, sc_topic_n=tn, sc_fund=fs, sc_fund_n=fn)
         out_open.append(x)
     for o in opps.get('watch', []):
