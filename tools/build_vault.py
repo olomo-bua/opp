@@ -91,6 +91,27 @@ def supervisor_first(o):
     if re.search(r"do not contact (faculty|supervisor)", t): return False
     return bool(re.search(r"(contact|email|secure|e-mail)[^.;]{0,25}supervisor|supervisor support required|eoi form to supervisor|align[^.;]{0,30}supervisor|contact prof|email prof|email dr|contact dr", t))
 
+def topic_score(o):
+    """0-15: closeness of the project to the lab work (pyrolysis) and the strongest study evidence."""
+    t = (o.get('p', '') + ' ' + o.get('u', '')).lower()
+    if re.search(r'pyroly|plastic|polyolefin|catalytic (upgrading|conversion|cracking)|upcycl', t): return 15, 'Pyrolysis, plastics or catalytic conversion: your lab work'
+    if re.search(r'hydrothermal|htl|biocrude|biochar|bio-oil|carbonis|carboniz|torrefaction|biocarbon|biocoke', t): return 12, 'Hydrothermal, biochar or bio-oil: close to your lab work'
+    if re.search(r'process heat|heat pump|electrif|decarbonis|decarboniz|reactor', t): return 11, 'Industrial heat and electrification: your Manchester dissertation'
+    if re.search(r'gasif|chemical.looping|syngas|reforming|hydrogen|carbon capture|ccs|beccs', t): return 9, 'Gasification, hydrogen or capture: related, not your lab work'
+    if re.search(r'grid|power system|network|electricity|storage|flexib|vehicle.to.grid|state estimation|energy system', t): return 8, 'Grid and power systems: your Manchester coursework'
+    return 6, 'Related to your waste and energy background'
+
+def funding_score(o, stip):
+    """0-20: how certain the money is."""
+    t = (o.get('docs', '') + ' ' + o.get('a', '')).lower()
+    salaried = bool(re.search(r'salar|employment|e13|tv-l|collective agreement|doctoral scale|vacancy|jobbnorge|varbi', t))
+    if stip.get('stated') and salaried: return 20, 'Salaried post with stated pay'
+    if stip.get('stated'): return 17, 'Funded, stipend stated'
+    if salaried: return 15, 'Salaried post; pay set by the institution scale'
+    if re.search(r'fully funded|full phd scholarship|scholarship|stipend|award|funded', t): return 11, 'Funding route stated, amount not given'
+    if re.search(r'secure supervisor|ra/ta|assistantship|ra first|supervisor-held', t): return 7, 'Funding depends on a supervisor or RA place'
+    return 8, 'Funding route to confirm'
+
 def stipend(stp, cost, costs):
     """Monthly stipend in USD and a comparison with local living + rent (Numbeo indices x New York baseline)."""
     try: amt = float(stp.get('a')) if stp and stp.get('a') not in (None, '') else None
@@ -152,6 +173,7 @@ def main():
         if qi < 0: unlinked.append(o['u'])
         cst = place_cost(o, qi)
         x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), prog=prog.get(pkey(o), {}), supfirst=supervisor_first(o), **folder_info(o))
+        tp, tn = topic_score(o); fs, fn = funding_score(o, x['stip']); x.update(sc_topic=tp, sc_topic_n=tn, sc_fund=fs, sc_fund_n=fn)
         out_open.append(x)
     for o in opps.get('watch', []):
         qi = qm(o['u'], o['c'])

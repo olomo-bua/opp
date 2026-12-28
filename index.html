@@ -63,13 +63,14 @@
 
 <section class="band wrap" id="list">
 <h2>All open positions</h2>
+<p class="sub">Sorted by an overall score out of 100: fit rating 35, topic closeness to your lab work 15, funding certainty 20, referee burden 15 (no letters at application scores highest), time to prepare 10, stipend against living costs 5. Open a row to see its breakdown.</p>
 <div class="pf">
 <div class="seg" role="group" aria-label="Fit"><button type="button" data-f="all" aria-pressed="true">All fits</button><button type="button" data-f="Very high" aria-pressed="false">Very high</button><button type="button" data-f="High" aria-pressed="false">High</button></div>
 <div class="row4">
 <select id="preg" aria-label="Region"><option value="">All regions</option><option>UK</option><option>Europe</option><option>North America</option><option>Australia &amp; NZ</option><option>Other</option></select>
 <select id="pwin" aria-label="Deadline"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="60">Closing in 60 days</option><option value="roll">Rolling only</option></select>
 <select id="pref" aria-label="Referees"><option value="">Any referee rule</option><option value="noletters">No letters needed at application</option><option value="none">No referees at application</option><option value="contacts">Referee contacts only</option><option value="optional">Letters optional</option><option value="letters">Letters needed with application</option></select>
-<select id="psort" aria-label="Sort"><option value="nl">No letters first, then deadline</option><option value="d">Sort by deadline</option><option value="q">Sort by QS rank</option><option value="s">Best stipend vs living cost</option><option value="ca">Cheapest place first</option><option value="ra">Lowest rent first</option></select>
+<select id="psort" aria-label="Sort"><option value="sc">Best overall score</option><option value="nl">No letters first, then deadline</option><option value="d">Sort by deadline</option><option value="q">Sort by QS rank</option><option value="s">Best stipend vs living cost</option><option value="ca">Cheapest place first</option><option value="ra">Lowest rent first</option></select>
 </div>
 <div class="row4"><select id="pstat" aria-label="Status"><option value="">Any status</option></select><select id="psup" aria-label="Supervisor"><option value="">Any supervisor rule</option><option value="first">Contact supervisor first</option><option value="todo">Supervisor not contacted yet</option></select></div>
 <div class="row2"><input id="pq" type="search" placeholder="Search university, country or topic" aria-label="Search positions"><label class="chk"><input type="checkbox" id="ppast"> Show passed</label></div>

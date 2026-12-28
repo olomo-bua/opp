@@ -133,3 +133,11 @@ section+section,footer{border-top:1px solid var(--line)}
 .pipe button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chip.st{color:var(--ink);background:var(--card)}.chip.st-Submitted,.chip.st-Interview,.chip.st-Offer{color:#fff;background:#1f6fb2;border-color:#1f6fb2}.chip.st-Rejected,.chip.st-Withdrawn,.chip.st-Not\ applying{color:var(--mute)}
 .chip.sup{color:#9a6a00;border-color:#f2b705}
+
+/* score */
+.score{display:inline-block;min-width:38px;text-align:center;font-weight:800;font-size:15px;padding:2px 8px;border-radius:8px;background:var(--ink);color:#fff;margin-right:6px}
+.op .ft{text-align:right}
+.sbars{display:grid;gap:5px;max-width:720px}
+.sb{display:grid;grid-template-columns:9.5em minmax(60px,1fr) 3.2em;gap:4px 10px;align-items:center;font-size:13px}
+.sb .sbt{height:9px;background:var(--card);border-radius:5px;overflow:hidden}.sb .sbt div{height:100%;background:var(--sky)}
+.sb b{text-align:right;font-variant-numeric:tabular-nums}.sb em{grid-column:2/4;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:-3px}
