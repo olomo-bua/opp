@@ -31,16 +31,26 @@
 <h1 id="hh"></h1>
 <p class="sub" id="hs"></p>
 <div class="kf" id="kf"></div>
-<nav class="jump" aria-label="Sections"><a href="#value">Fit, rank and living costs</a><a href="#where">Where they are</a><a href="#list">All open positions</a><a href="#watch">Watch list</a><a href="#about">Sources and security</a></nav>
+<div class="refsum" id="refsum"></div>
+<nav class="jump" aria-label="Sections"><a href="#value">Fit, rank and living costs</a><a href="#money">Stipend vs living costs</a><a href="#where">Where they are</a><a href="#list">All open positions</a><a href="#watch">Watch list</a><a href="#about">Sources and security</a></nav>
 </header>
 
 <section class="band wrap" id="value">
 <h2 id="vh"></h2>
 <p class="sub">Each dot is an open position. Higher up is a better QS 2027 world rank; further right is a dearer place to live and rent (Numbeo index, New York City = 100). Colour shows how soon it closes; solid dots are very high fit, rings are high fit. The shaded corner is QS top 200 and cheaper than the middle of your list. Tap a dot to open it below.</p>
+<div class="seg seg2" role="group" aria-label="Chart shows"><button type="button" data-c="all" aria-pressed="true">All open positions</button><button type="button" data-c="nolet" aria-pressed="false">No letters needed at application</button></div>
 <div class="sfig" id="sfig"><svg id="sc" role="img" aria-label="Chart of open positions by QS rank and cost of living"></svg><div class="tip" id="stip"></div></div>
 <div class="leg"><span><i class="u14"></i>Closes within 14 days</span><span><i class="u60"></i>Within 60 days</span><span><i class="later"></i>Later fixed date</span><span><i class="roll"></i>Rolling or supervisor-led</span><span><i class="ringk"></i>High fit</span></div>
 <h3 class="h3">Best value right now</h3>
+<p class="sub">Top 200, cheaper than the middle of your list; positions that need no referee letters at application come first.</p>
 <div id="best" class="best"></div>
+</section>
+
+<section class="band wrap" id="money">
+<h2 id="mh">Can you live on the stipend?</h2>
+<p class="sub">Each stated stipend as a monthly amount, against an estimate of living costs plus a one-bedroom flat outside the centre in that city. Salaries are shown before tax, so the real margin is smaller; sharing a flat cuts the rent share. Positions with no stated stipend are listed below the bars.</p>
+<div id="bars" class="bars"></div>
+<p class="c" id="nostip"></p>
 </section>
 
 <section class="band wrap" id="where">
@@ -57,8 +67,8 @@
 <div class="row4">
 <select id="preg" aria-label="Region"><option value="">All regions</option><option>UK</option><option>Europe</option><option>North America</option><option>Australia &amp; NZ</option><option>Other</option></select>
 <select id="pwin" aria-label="Deadline"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="60">Closing in 60 days</option><option value="roll">Rolling only</option></select>
-<select id="pref" aria-label="Referees"><option value="">Any referee rule</option><option value="letters">Letters needed at application</option><option value="noletters">No letters at application</option></select>
-<select id="psort" aria-label="Sort"><option value="d">Sort by deadline</option><option value="q">Sort by QS rank</option><option value="ca">Cheapest place first</option><option value="ra">Lowest rent first</option></select>
+<select id="pref" aria-label="Referees"><option value="">Any referee rule</option><option value="noletters">No letters needed at application</option><option value="none">No referees at application</option><option value="contacts">Referee contacts only</option><option value="optional">Letters optional</option><option value="letters">Letters needed with application</option></select>
+<select id="psort" aria-label="Sort"><option value="nl">No letters first, then deadline</option><option value="d">Sort by deadline</option><option value="q">Sort by QS rank</option><option value="s">Best stipend vs living cost</option><option value="ca">Cheapest place first</option><option value="ra">Lowest rent first</option></select>
 </div>
 <div class="row2"><input id="pq" type="search" placeholder="Search university, country or topic" aria-label="Search positions"><label class="chk"><input type="checkbox" id="ppast"> Show passed</label></div>
 <div class="cnt" id="pcnt"></div>
@@ -79,6 +89,7 @@
 <p class="ref">Research Organization Registry. (2026, December 14). <i>ROR data</i> (Version 2.17) [Data set]. https://github.com/ror-community/ror-data</p>
 <p class="ref">Bostock, M. (2020). <i>World atlas TopoJSON</i> (Version 2) [Data set]. https://github.com/topojson/world-atlas</p>
 <p id="srcnote"></p>
+<p id="moneynote"></p>
 <p>Living costs are for the university's city where Numbeo lists it, a nearby city marked "area" where the campus sits just outside one, and otherwise the country average. The referee rule is read from the tracker's documents column; confirm it on the advert. Folder links open Google Drive and need your Google sign-in; keep the folders private.</p>
 <p>Security: positions, notes and folder names are stored only as AES-256-GCM ciphertext. The password unlocks a private key through PBKDF2-SHA-256 with 600,000 iterations; weekly updates are sealed to the matching public key, so the update job never holds the password. Decrypted data lives only in this tab's memory and is wiped when the page locks. The page loads no outside scripts, fonts or trackers, refuses to run inside another site's frame, and asks search engines not to index it. Repeated wrong passwords slow further attempts.</p>
 </footer>

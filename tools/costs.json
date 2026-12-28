@@ -1101,5 +1101,26 @@
 "Türkiye": "Turkey",
 "Czechia": "Czech Republic",
 "Macao SAR China": "Macao (China)"
+},
+"baseline": {
+"city": "New York City",
+"living_usd": 1797,
+"rent_1br_outside_usd": 2933,
+"source": "Numbeo via Expatica, data as of 1 June 2026"
+},
+"fx": {
+"source": "ECB euro reference rates, 20 Nov 2026 (NZD: 25 Jun 2026)",
+"per_eur": {
+"EUR": 1,
+"USD": 1.099,
+"GBP": 0.83735,
+"DKK": 7.4746,
+"SEK": 11.2125,
+"CHF": 0.9223,
+"NOK": 10.718,
+"AUD": 1.6487,
+"CAD": 1.5723,
+"NZD": 2.0115
+}
 }
 }

@@ -40,7 +40,9 @@ def col(*names):
     return None
 ci = dict(u=col('university'), c=col('country'), p=col('project'), w=col('why'), f=col('fit'),
           a=col('deadline / next', 'deadline'), d=col('next deadline'), t=col('date type'),
-          l=col('advert'), docs=col('required'), pk=col('pack'))
+          l=col('advert'), docs=col('required'), pk=col('pack'),
+          rx=col('referee letters'), rn=col('referee details'), sa=col('stipend amount'), sc=col('stipend currency'),
+          sp=col('stipend per'), sb=col('stipend basis'), ss=col('stipend source'))
 missing, opp = set(), []
 for r in ws_open.iter_rows(min_row=2, values_only=True):
     g = lambda k: (r[ci[k]] if ci[k] is not None and ci[k] < len(r) else None)
@@ -55,7 +57,9 @@ for r in ws_open.iter_rows(min_row=2, values_only=True):
                     w=str(g('w') or '').strip(), f=str(g('f') or '').strip(), a=str(g('a') or '').strip(),
                     d=d, t=str(g('t') or ('Rolling' if d is None else 'Fixed')).strip(),
                     l=links(str(g('l') or '')), docs=str(g('docs') or '').strip(), pk=str(g('pk') or '').strip(),
-                    ll=ll))
+                    ll=ll, refx=str(g('rx') or '').strip(), refn=str(g('rn') or '').strip(),
+                    stp=dict(a=g('sa'), cur=str(g('sc') or '').strip().upper(), per=str(g('sp') or '').strip().lower(),
+                             basis=str(g('sb') or '').strip(), src=str(g('ss') or '').strip())))
 watch = []
 ws_w = sheet(wb, 'closed')
 if ws_w is not None:

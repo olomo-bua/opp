@@ -75,6 +75,37 @@ def referees(docs):
     if re.search(r'\breferences?\b', d): return 'check'
     return 'none'
 
+def referee_code(refx, docs):
+    """Map the tracker's 'Referee letters needed at application?' answer to a code; fall back to the documents text."""
+    t = (refx or '').strip().lower()
+    if t.startswith('yes'): return 'letters'
+    if t.startswith('optional'): return 'optional'
+    if t.startswith('no'):
+        if re.search(r'name|contact|email|referee', t): return 'contacts'
+        return 'none'
+    r = referees(docs)
+    return {'letters': 'letters', 'optional': 'optional', 'names': 'contacts', 'none': 'none'}.get(r, 'check')
+
+def stipend(stp, cost, costs):
+    """Monthly stipend in USD and a comparison with local living + rent (Numbeo indices x New York baseline)."""
+    try: amt = float(stp.get('a')) if stp and stp.get('a') not in (None, '') else None
+    except (TypeError, ValueError): amt = None
+    if amt is None: return dict(stated=False, src=(stp or {}).get('src') or 'Not stated')
+    cur = (stp.get('cur') or 'EUR').upper(); per = stp.get('per') or 'year'
+    fx = costs['fx']['per_eur']
+    if cur not in fx: return dict(stated=True, amt=amt, cur=cur, per=per, basis=stp.get('basis'), src=stp.get('src'), usd=None)
+    monthly_local = amt / 12 if per.startswith('y') else amt
+    usd = monthly_local / fx[cur] * fx['USD']
+    out = dict(stated=True, amt=amt, cur=cur, per=per, basis=stp.get('basis') or 'Stipend', src=stp.get('src'), mlocal=round(monthly_local), usd=round(usd))
+    if cost:
+        b = costs['baseline']
+        need = cost['col'] / 100 * b['living_usd'] + cost['rent'] / 100 * b['rent_1br_outside_usd']
+        out.update(need_usd=round(need), need_local=round(need / fx['USD'] * fx[cur]), ratio=round(usd / need, 2))
+        r = out['ratio']; gross = 'gross' in (out['basis'] or '').lower()
+        out['band'] = 'comfortable' if r >= 1.25 else 'tight' if r >= 1.0 else 'short'
+        out['gross'] = gross
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     for a in ('opps', 'packs', 'qs', 'costs', 'keys', 'out'): ap.add_argument('--' + a, required=True)
@@ -111,14 +142,16 @@ def main():
     for o in opps['open']:
         qi = qm(o['u'], o['c'])
         if qi < 0: unlinked.append(o['u'])
-        x = dict(o); x.update(qs=qsinfo(qi), cost=place_cost(o, qi), ref=referees(o.get('docs')), **folder_info(o))
+        cst = place_cost(o, qi)
+        x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), **folder_info(o))
         out_open.append(x)
     for o in opps.get('watch', []):
         qi = qm(o['u'], o['c'])
         x = dict(o); x.update(qs=qsinfo(qi), cost=place_cost(o, qi), **folder_info(dict(o, w=o.get('s', ''))))
         out_watch.append(x)
     built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    payload = dict(built=built, source=opps.get('source'), source_date=opps.get('source_date'), open=out_open, watch=out_watch)
+    payload = dict(built=built, source=opps.get('source'), source_date=opps.get('source_date'), open=out_open, watch=out_watch,
+                   basis=dict(baseline=costs['baseline'], fx=costs['fx']['source']))
     json.dump(seal(keys, payload, built), open(a.out, 'w'))
     print(f"open={len(out_open)} watch={len(out_watch)} folders_linked={sum(1 for x in out_open if x['folder'])} "
           f"direct_drive_links={sum(1 for x in out_open if x.get('fdirect'))} not_in_QS={len(unlinked)}")
