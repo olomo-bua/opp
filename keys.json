@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "kdf": {
+  "name": "PBKDF2",
+  "hash": "SHA-256",
+  "iter": 600000,
+  "salt": "K3ETj0iKMDHv3r/KH3ciTw=="
+ },
+ "wrap": {
+  "iv": "SU9eA9sqkhMrQBE3",
+  "ct": "nDgLxDogOKSn+ROx34WracpMniTPHLfDyutESBsttXSn1aAM/F3l29sp7u8a4pYle/R19rZJcoGVaZ05U52pPj4hlVzd8V8nH+zehHKqYV00k7dK9hN6g6QC0/xaM6gOa+FBrL3oI0ykgVR1TeGllwtZ3gahJs98orLyeh0N39VL2qDn52xXhM3fkOhIPXg5VPqBHLhLWpM5XQ==",
+  "aad": "keys-v1"
+ },
+ "pub": "BDDxJlBryTvH8RIVGi5qZGicHKcb1ar42IGLxhHQlRlD2SFR2MxIk50MNbjiG7vpjiibl7+xcTzH+dWeoDQW+hg="
+}

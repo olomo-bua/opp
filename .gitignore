@@ -1,0 +1,6 @@
+# plaintext inputs never go in this repository
+opps.json
+packs.json
+drive_ids.json
+*.xlsx
+__pycache__/

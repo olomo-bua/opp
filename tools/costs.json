@@ -1,0 +1,1105 @@
+{
+"city": {
+"Aalborg, Denmark": [
+80.9,
+24.7,
+55.8
+],
+"Aarhus, Denmark": [
+78.9,
+33.2,
+58.5
+],
+"Adelaide, Australia": [
+68.2,
+33.3,
+52.6
+],
+"Atlanta, United States": [
+75.3,
+44.2,
+61.4
+],
+"Auckland, New Zealand": [
+62.5,
+31.6,
+48.7
+],
+"Belfast, United Kingdom": [
+65.9,
+26.7,
+48.4
+],
+"Birmingham, United Kingdom": [
+68.6,
+30.8,
+51.7
+],
+"Brisbane, Australia": [
+64.8,
+38.5,
+53.1
+],
+"Calgary, Canada": [
+64.5,
+30.8,
+49.5
+],
+"Christchurch, New Zealand": [
+59.4,
+27.0,
+44.9
+],
+"Delft, Netherlands": [
+74.2,
+39.5,
+58.7
+],
+"Dublin, Ireland": [
+76.7,
+59.7,
+69.1
+],
+"Edmonton, Canada": [
+62.1,
+27.7,
+46.7
+],
+"Eindhoven, Netherlands": [
+71.7,
+36.0,
+55.8
+],
+"Coventry, United Kingdom": [
+64.8,
+30.6,
+49.5
+],
+"Espoo, Finland": [
+76.4,
+30.3,
+55.8
+],
+"Helsinki, Finland": [
+74.3,
+29.4,
+54.3
+],
+"Ghent, Belgium": [
+73.2,
+26.7,
+52.5
+],
+"Gothenburg, Sweden": [
+68.7,
+25.4,
+49.4
+],
+"Karlsruhe, Germany": [
+68.7,
+27.3,
+50.2
+],
+"Copenhagen, Denmark": [
+85.7,
+46.1,
+68.0
+],
+"Leeds, United Kingdom": [
+68.4,
+31.1,
+51.8
+],
+"Leuven, Belgium": [
+62.5,
+29.7,
+47.8
+],
+"London, Canada": [
+59.8,
+31.1,
+47.0
+],
+"London, United Kingdom": [
+87.5,
+70.1,
+79.7
+],
+"Madison, United States": [
+69.0,
+42.0,
+56.9
+],
+"Melbourne, Australia": [
+70.8,
+39.7,
+56.9
+],
+"Milan, Italy": [
+73.1,
+41.4,
+58.9
+],
+"Minneapolis, United States": [
+71.5,
+38.2,
+56.7
+],
+"Munich, Germany": [
+76.1,
+45.4,
+62.4
+],
+"Nottingham, United Kingdom": [
+65.4,
+26.3,
+47.9
+],
+"Perth, Australia": [
+68.0,
+37.9,
+54.6
+],
+"Quebec City, Canada": [
+60.6,
+22.2,
+43.5
+],
+"Saskatoon, Canada": [
+64.6,
+25.0,
+47.0
+],
+"Seville, Spain": [
+49.9,
+21.8,
+37.4
+],
+"Sheffield, United Kingdom": [
+63.1,
+26.3,
+46.7
+],
+"Southampton, United Kingdom": [
+70.4,
+34.6,
+54.4
+],
+"Stockholm, Sweden": [
+78.6,
+36.1,
+59.7
+],
+"Sydney, Australia": [
+75.1,
+53.8,
+65.6
+],
+"Tallinn, Estonia": [
+64.8,
+20.0,
+44.8
+],
+"Toulouse, France": [
+69.1,
+21.1,
+47.7
+],
+"Trondheim, Norway": [
+84.9,
+29.8,
+60.3
+],
+"Uppsala, Sweden": [
+68.5,
+22.6,
+48.1
+],
+"Vancouver, Canada": [
+67.5,
+48.0,
+58.8
+],
+"Zurich, Switzerland": [
+118.5,
+70.6,
+97.1
+],
+"Montreal, Canada": [
+59.9,
+28.7,
+46.0
+],
+"Milton Keynes, United Kingdom": [
+67.3,
+35.6,
+53.2
+],
+"Jeddah, Saudi Arabia": [
+43.9,
+13.9,
+30.5
+],
+"Barcelona, Spain": [
+59.2,
+36.0,
+48.9
+],
+"Oslo, Norway": [
+90.2,
+39.3,
+67.5
+],
+"Denver, United States": [
+75.1,
+50.2,
+64.0
+],
+"Wellington, New Zealand": [
+63.0,
+31.0,
+48.8
+],
+"Brussels, Belgium": [
+73.5,
+33.1,
+55.5
+],
+"Amsterdam, Netherlands": [
+82.6,
+60.0,
+72.5
+]
+},
+"place": {
+"Aalborg, Denmark": "Aalborg, Denmark",
+"Aarhus, Denmark": "Aarhus, Denmark",
+"Adelaide, Australia": "Adelaide, Australia",
+"Atlanta, United States": "Atlanta, United States",
+"Auckland, New Zealand": "Auckland, New Zealand",
+"Belfast, United Kingdom": "Belfast, United Kingdom",
+"Birmingham, United Kingdom": "Birmingham, United Kingdom",
+"Brisbane, Australia": "Brisbane, Australia",
+"Calgary, Canada": "Calgary, Canada",
+"Christchurch, New Zealand": "Christchurch, New Zealand",
+"Delft, Netherlands": "Delft, Netherlands",
+"Dublin, Ireland": "Dublin, Ireland",
+"Edmonton, Canada": "Edmonton, Canada",
+"Eindhoven, Netherlands": "Eindhoven, Netherlands",
+"England, United Kingdom": "~Coventry, United Kingdom",
+"Espoo (Helsinki capital region), Finland": "Espoo, Finland",
+"Ghent, Belgium": "Ghent, Belgium",
+"Gothenburg, Sweden": "Gothenburg, Sweden",
+"Karlsruhe, Germany": "Karlsruhe, Germany",
+"Kongens Lyngby, Denmark": "~Copenhagen, Denmark",
+"Leeds, United Kingdom": "Leeds, United Kingdom",
+"Leuven, Belgium": "Leuven, Belgium",
+"London, Canada": "London, Canada",
+"London, United Kingdom": "London, United Kingdom",
+"Madison, United States": "Madison, United States",
+"Melbourne, Australia": "Melbourne, Australia",
+"Milan, Italy": "Milan, Italy",
+"Minneapolis, United States": "Minneapolis, United States",
+"Munich, Germany": "Munich, Germany",
+"Nottingham, United Kingdom": "Nottingham, United Kingdom",
+"Perth, Australia": "Perth, Australia",
+"Québec, Canada": "Quebec City, Canada",
+"Saskatoon, Canada": "Saskatoon, Canada",
+"Seville, Spain": "Seville, Spain",
+"Sheffield, United Kingdom": "Sheffield, United Kingdom",
+"Southampton, United Kingdom": "Southampton, United Kingdom",
+"Stockholm, Sweden": "Stockholm, Sweden",
+"Sydney, Australia": "Sydney, Australia",
+"Tallinn, Estonia": "Tallinn, Estonia",
+"Toulouse, France": "Toulouse, France",
+"Trondheim, Norway": "Trondheim, Norway",
+"Uppsala, Sweden": "Uppsala, Sweden",
+"Vancouver, Canada": "Vancouver, Canada",
+"Zürich, Switzerland": "Zurich, Switzerland",
+"Golden, United States": "~Denver, United States"
+},
+"country": {
+"Bermuda": [
+135.8,
+108.2,
+123.5
+],
+"Cayman Islands": [
+115.6,
+76.1,
+97.9
+],
+"Us Virgin Islands": [
+111.3,
+46.8,
+82.5
+],
+"Switzerland": [
+110.7,
+51.5,
+84.3
+],
+"Solomon Islands": [
+102.3,
+19.5,
+65.4
+],
+"Bahamas": [
+98.8,
+50.2,
+77.1
+],
+"Iceland": [
+97.2,
+49.5,
+75.9
+],
+"Jersey": [
+88.7,
+52.4,
+72.5
+],
+"Singapore": [
+87.7,
+73.1,
+81.2
+],
+"Norway": [
+83.7,
+29.2,
+59.4
+],
+"Israel": [
+79.7,
+31.2,
+58.0
+],
+"Denmark": [
+78.9,
+28.9,
+56.6
+],
+"Luxembourg": [
+78.0,
+49.3,
+65.2
+],
+"Grenada": [
+76.4,
+15.8,
+49.4
+],
+"Hong Kong (China)": [
+75.2,
+63.1,
+69.8
+],
+"Isle Of Man": [
+74.7,
+32.0,
+55.7
+],
+"Guernsey": [
+73.4,
+55.3,
+65.3
+],
+"Netherlands": [
+73.4,
+38.7,
+57.9
+],
+"Austria": [
+71.3,
+25.1,
+50.7
+],
+"Ireland": [
+70.6,
+43.8,
+58.7
+],
+"Gibraltar": [
+70.3,
+56.0,
+63.9
+],
+"Finland": [
+69.0,
+21.9,
+48.0
+],
+"United States": [
+68.8,
+40.7,
+56.3
+],
+"Germany": [
+68.7,
+24.6,
+49.0
+],
+"Belgium": [
+68.6,
+23.8,
+48.6
+],
+"Sweden": [
+68.0,
+22.6,
+47.8
+],
+"Australia": [
+67.9,
+33.7,
+52.7
+],
+"United Kingdom": [
+67.8,
+32.1,
+51.9
+],
+"France": [
+67.7,
+22.3,
+47.5
+],
+"Seychelles": [
+64.5,
+27.6,
+48.0
+],
+"Canada": [
+63.0,
+31.5,
+48.9
+],
+"Puerto Rico": [
+62.6,
+21.7,
+44.3
+],
+"South Korea": [
+61.6,
+16.1,
+41.3
+],
+"Italy": [
+61.4,
+20.5,
+43.1
+],
+"Macao (China)": [
+60.5,
+28.5,
+46.3
+],
+"New Zealand": [
+60.3,
+26.2,
+45.0
+],
+"Estonia": [
+59.7,
+16.7,
+40.5
+],
+"Cyprus": [
+58.8,
+26.9,
+44.6
+],
+"Malta": [
+56.8,
+28.2,
+44.1
+],
+"Uruguay": [
+55.6,
+14.7,
+37.3
+],
+"United Arab Emirates": [
+55.2,
+39.6,
+48.2
+],
+"Andorra": [
+55.1,
+32.8,
+45.2
+],
+"Jamaica": [
+54.5,
+19.2,
+38.7
+],
+"Slovenia": [
+54.1,
+20.6,
+39.1
+],
+"Greece": [
+54.0,
+13.7,
+36.0
+],
+"Yemen": [
+53.1,
+5.9,
+32.0
+],
+"Czech Republic": [
+53.0,
+20.7,
+38.6
+],
+"Costa Rica": [
+52.9,
+20.3,
+38.3
+],
+"Croatia": [
+52.4,
+18.0,
+37.1
+],
+"Latvia": [
+52.3,
+11.9,
+34.3
+],
+"Trinidad And Tobago": [
+52.0,
+14.4,
+35.2
+],
+"Spain": [
+51.6,
+23.2,
+39.0
+],
+"Lithuania": [
+51.2,
+15.6,
+35.3
+],
+"Guyana": [
+50.4,
+24.8,
+39.0
+],
+"Qatar": [
+50.4,
+40.0,
+45.8
+],
+"Democratic Republic of the Congo": [
+50.2,
+32.8,
+42.4
+],
+"Taiwan": [
+49.7,
+14.2,
+33.9
+],
+"Slovakia": [
+49.6,
+17.3,
+35.2
+],
+"Maldives": [
+48.9,
+24.6,
+38.1
+],
+"Portugal": [
+48.8,
+25.2,
+38.3
+],
+"Senegal": [
+48.5,
+19.3,
+35.5
+],
+"Brunei": [
+48.2,
+15.5,
+33.6
+],
+"Palestine": [
+48.1,
+9.6,
+30.9
+],
+"Bahrain": [
+47.6,
+21.4,
+35.9
+],
+"Papua New Guinea": [
+47.5,
+29.0,
+39.2
+],
+"Japan": [
+47.5,
+14.7,
+32.8
+],
+"Poland": [
+47.3,
+18.4,
+34.4
+],
+"Hungary": [
+46.9,
+14.1,
+32.3
+],
+"Belize": [
+46.9,
+13.6,
+32.0
+],
+"Cape Verde": [
+46.3,
+8.8,
+29.6
+],
+"Albania": [
+45.8,
+14.1,
+31.7
+],
+"Panama": [
+45.5,
+23.2,
+35.6
+],
+"Ivory Coast": [
+44.8,
+21.8,
+34.5
+],
+"Saudi Arabia": [
+43.9,
+13.5,
+30.4
+],
+"Oman": [
+43.6,
+13.2,
+30.0
+],
+"Montenegro": [
+42.7,
+16.6,
+31.0
+],
+"Serbia": [
+42.6,
+13.1,
+29.5
+],
+"Mexico": [
+42.6,
+17.8,
+31.5
+],
+"Kuwait": [
+42.5,
+22.0,
+33.3
+],
+"Angola": [
+42.3,
+24.8,
+34.5
+],
+"Suriname": [
+42.3,
+10.7,
+28.2
+],
+"Cuba": [
+41.8,
+11.4,
+28.3
+],
+"Ethiopia": [
+41.8,
+18.3,
+31.3
+],
+"Lebanon": [
+41.7,
+14.3,
+29.5
+],
+"Bulgaria": [
+41.6,
+11.1,
+28.0
+],
+"Argentina": [
+41.3,
+12.1,
+28.3
+],
+"Armenia": [
+40.9,
+15.2,
+29.5
+],
+"Cameroon": [
+40.7,
+19.1,
+31.1
+],
+"Romania": [
+40.6,
+12.0,
+27.8
+],
+"Guatemala": [
+40.4,
+16.0,
+29.5
+],
+"El Salvador": [
+39.6,
+16.6,
+29.4
+],
+"Jordan": [
+39.4,
+7.9,
+25.3
+],
+"Turkey": [
+39.2,
+13.3,
+27.6
+],
+"Chile": [
+39.0,
+11.6,
+26.8
+],
+"Bosnia And Herzegovina": [
+38.7,
+8.1,
+25.0
+],
+"Mauritius": [
+38.3,
+10.9,
+26.1
+],
+"Dominican Republic": [
+38.2,
+14.0,
+27.4
+],
+"Thailand": [
+38.0,
+13.9,
+27.2
+],
+"Myanmar": [
+38.0,
+11.1,
+26.0
+],
+"Venezuela": [
+37.7,
+7.1,
+24.0
+],
+"South Africa": [
+37.1,
+13.0,
+26.4
+],
+"Mozambique": [
+36.9,
+12.2,
+25.9
+],
+"Honduras": [
+36.6,
+12.1,
+25.7
+],
+"Russia": [
+36.5,
+12.3,
+25.7
+],
+"Namibia": [
+36.3,
+14.2,
+26.4
+],
+"Zimbabwe": [
+35.9,
+9.6,
+24.2
+],
+"Moldova": [
+35.8,
+14.7,
+26.4
+],
+"North Macedonia": [
+35.5,
+7.9,
+23.2
+],
+"Cambodia": [
+34.8,
+10.0,
+23.7
+],
+"Fiji": [
+34.3,
+17.2,
+26.7
+],
+"Nicaragua": [
+34.2,
+7.9,
+22.5
+],
+"Malaysia": [
+34.0,
+9.2,
+22.9
+],
+"Ghana": [
+33.9,
+10.9,
+23.7
+],
+"Sri Lanka": [
+33.9,
+7.2,
+22.0
+],
+"Peru": [
+33.5,
+11.3,
+23.6
+],
+"Georgia": [
+33.1,
+12.7,
+24.0
+],
+"Botswana": [
+32.6,
+6.6,
+21.0
+],
+"Colombia": [
+31.7,
+10.9,
+22.4
+],
+"Morocco": [
+31.4,
+8.3,
+21.1
+],
+"Mongolia": [
+31.4,
+17.3,
+25.1
+],
+"Ecuador": [
+30.9,
+8.7,
+21.0
+],
+"Azerbaijan": [
+30.7,
+9.7,
+21.3
+],
+"Belarus": [
+30.5,
+10.3,
+21.5
+],
+"China": [
+30.5,
+10.4,
+21.5
+],
+"Brazil": [
+30.1,
+8.5,
+20.5
+],
+"Philippines": [
+30.1,
+7.8,
+20.2
+],
+"Zambia": [
+29.9,
+12.2,
+22.0
+],
+"Kazakhstan": [
+29.8,
+10.9,
+21.4
+],
+"Kosovo (Disputed Territory)": [
+29.1,
+7.6,
+19.5
+],
+"Tunisia": [
+29.1,
+5.3,
+18.5
+],
+"Kenya": [
+28.9,
+7.8,
+19.5
+],
+"Paraguay": [
+28.5,
+10.2,
+20.3
+],
+"Iraq": [
+28.4,
+7.3,
+19.0
+],
+"Ukraine": [
+28.2,
+8.2,
+19.2
+],
+"Algeria": [
+28.0,
+3.5,
+17.1
+],
+"Tajikistan": [
+27.9,
+9.7,
+19.8
+],
+"Nigeria": [
+27.7,
+22.8,
+25.5
+],
+"Uzbekistan": [
+27.3,
+12.2,
+20.6
+],
+"Bolivia": [
+27.3,
+8.6,
+19.0
+],
+"Kyrgyzstan": [
+27.3,
+12.0,
+20.4
+],
+"Uganda": [
+27.0,
+10.5,
+19.6
+],
+"Tanzania": [
+26.6,
+9.0,
+18.8
+],
+"Vietnam": [
+26.4,
+9.9,
+19.1
+],
+"Indonesia": [
+26.1,
+9.1,
+18.5
+],
+"Syria": [
+25.0,
+5.1,
+16.1
+],
+"Rwanda": [
+25.0,
+12.4,
+19.4
+],
+"Iran": [
+22.8,
+8.0,
+16.2
+],
+"Bangladesh": [
+22.8,
+2.6,
+13.8
+],
+"Nepal": [
+22.6,
+2.9,
+13.8
+],
+"Madagascar": [
+22.5,
+7.4,
+15.8
+],
+"Egypt": [
+21.6,
+4.0,
+13.8
+],
+"Afghanistan": [
+21.1,
+2.3,
+12.7
+],
+"Pakistan": [
+19.6,
+3.4,
+12.4
+],
+"India": [
+18.9,
+4.3,
+12.4
+],
+"Libya": [
+18.3,
+4.9,
+12.3
+]
+},
+"country_alias": {
+"USA": "United States",
+"Hong Kong SAR China": "Hong Kong (China)",
+"Türkiye": "Turkey",
+"Czechia": "Czech Republic",
+"Macao SAR China": "Macao (China)"
+}
+}

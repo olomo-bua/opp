@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="color-scheme" content="dark">
+<title>PhD opportunities</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="lock" class="lock">
+<form id="unlock" class="lockcard" autocomplete="on">
+<h1>Private page</h1>
+<p class="sub">Enter the password to unlock. Everything personal on this page is encrypted; it is decrypted only in this browser and never sent anywhere.</p>
+<input type="text" name="username" value="phd-opportunities" autocomplete="username" hidden>
+<label for="pw" class="lab">Password</label>
+<input id="pw" name="password" type="password" autocomplete="current-password" required minlength="8" spellcheck="false" autocapitalize="off">
+<button id="go" type="submit">Unlock</button>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<p class="fine">Locks itself after 15 minutes without activity, or after 5 minutes in a background tab.</p>
+</form>
+</div>
+
+<div id="app" hidden>
+<header class="band wrap">
+<div class="topbar"><span id="upd" class="c"></span><button id="lockbtn" type="button" class="ghost">Lock now</button></div>
+<h1 id="hh"></h1>
+<p class="sub" id="hs"></p>
+<div class="kf" id="kf"></div>
+<nav class="jump" aria-label="Sections"><a href="#value">Fit, rank and living costs</a><a href="#where">Where they are</a><a href="#list">All open positions</a><a href="#watch">Watch list</a><a href="#about">Sources and security</a></nav>
+</header>
+
+<section class="band wrap" id="value">
+<h2 id="vh"></h2>
+<p class="sub">Each dot is an open position. Higher up is a better QS 2027 world rank; further right is a dearer place to live and rent (Numbeo index, New York City = 100). Colour shows how soon it closes; solid dots are very high fit, rings are high fit. The shaded corner is QS top 200 and cheaper than the middle of your list. Tap a dot to open it below.</p>
+<div class="sfig" id="sfig"><svg id="sc" role="img" aria-label="Chart of open positions by QS rank and cost of living"></svg><div class="tip" id="stip"></div></div>
+<div class="leg"><span><i class="u14"></i>Closes within 14 days</span><span><i class="u60"></i>Within 60 days</span><span><i class="later"></i>Later fixed date</span><span><i class="roll"></i>Rolling or supervisor-led</span><span><i class="ringk"></i>High fit</span></div>
+<h3 class="h3">Best value right now</h3>
+<div id="best" class="best"></div>
+</section>
+
+<section class="band wrap" id="where">
+<h2 id="wh">Where your open positions are</h2>
+<p class="sub">Coloured dots are your open positions; the faint dots behind are all 1,504 universities in the QS 2027 ranking, for context.</p>
+<div class="zbar" id="wbar"><button type="button" data-z="world">World</button><button type="button" data-z="eu">Europe</button><button type="button" data-z="na">North America</button><button type="button" data-z="oc">Australia &amp; NZ</button><button type="button" class="i" id="wzi" aria-label="Zoom in">+</button><button type="button" class="i" id="wzo" aria-label="Zoom out">−</button></div>
+<div class="wfig" id="wfig"><svg id="wm" role="img" aria-label="World map of open positions"><g id="wgeo"></g><g id="wqs"></g><g id="wdots"></g><g id="wlbl"></g></svg><div class="tip" id="wtip"></div></div>
+</section>
+
+<section class="band wrap" id="list">
+<h2>All open positions</h2>
+<div class="pf">
+<div class="seg" role="group" aria-label="Fit"><button type="button" data-f="all" aria-pressed="true">All fits</button><button type="button" data-f="Very high" aria-pressed="false">Very high</button><button type="button" data-f="High" aria-pressed="false">High</button></div>
+<div class="row4">
+<select id="preg" aria-label="Region"><option value="">All regions</option><option>UK</option><option>Europe</option><option>North America</option><option>Australia &amp; NZ</option><option>Other</option></select>
+<select id="pwin" aria-label="Deadline"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="60">Closing in 60 days</option><option value="roll">Rolling only</option></select>
+<select id="pref" aria-label="Referees"><option value="">Any referee rule</option><option value="letters">Letters needed at application</option><option value="noletters">No letters at application</option></select>
+<select id="psort" aria-label="Sort"><option value="d">Sort by deadline</option><option value="q">Sort by QS rank</option><option value="ca">Cheapest place first</option><option value="ra">Lowest rent first</option></select>
+</div>
+<div class="row2"><input id="pq" type="search" placeholder="Search university, country or topic" aria-label="Search positions"><label class="chk"><input type="checkbox" id="ppast"> Show passed</label></div>
+<div class="cnt" id="pcnt"></div>
+</div>
+<div class="olist" id="olist"></div>
+</section>
+
+<section class="band wrap" id="watch">
+<h2 id="wth">Watch list</h2>
+<p class="sub">Closed calls to watch for the next round, with their folders.</p>
+<div class="scroll"><table class="wt"><thead><tr><th>University</th><th>Project</th><th>Status</th><th>Folder</th></tr></thead><tbody id="owb"></tbody></table></div>
+</section>
+
+<footer class="band wrap foot" id="about">
+<h2>Sources and security</h2>
+<p class="ref">Numbeo. (2026). <i>Cost of living index 2026</i> [City and country tables]. https://www.numbeo.com/cost-of-living/</p>
+<p class="ref">QS Quacquarelli Symonds. (2026, June 18). <i>QS World University Rankings 2027</i>. TopUniversities. https://www.topuniversities.com/world-university-rankings</p>
+<p class="ref">Research Organization Registry. (2026, December 14). <i>ROR data</i> (Version 2.17) [Data set]. https://github.com/ror-community/ror-data</p>
+<p class="ref">Bostock, M. (2020). <i>World atlas TopoJSON</i> (Version 2) [Data set]. https://github.com/topojson/world-atlas</p>
+<p id="srcnote"></p>
+<p>Living costs are for the university's city where Numbeo lists it, a nearby city marked "area" where the campus sits just outside one, and otherwise the country average. The referee rule is read from the tracker's documents column; confirm it on the advert. Folder links open Google Drive and need your Google sign-in; keep the folders private.</p>
+<p>Security: positions, notes and folder names are stored only as AES-256-GCM ciphertext. The password unlocks a private key through PBKDF2-SHA-256 with 600,000 iterations; weekly updates are sealed to the matching public key, so the update job never holds the password. Decrypted data lives only in this tab's memory and is wiped when the page locks. The page loads no outside scripts, fonts or trackers, refuses to run inside another site's frame, and asks search engines not to index it. Repeated wrong passwords slow further attempts.</p>
+</footer>
+</div>
+<script src="assets/d3.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

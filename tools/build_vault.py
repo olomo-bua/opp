@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Build vault.json (encrypted) for the PhD opportunities site.
+
+python3 tools/build_vault.py --opps opps.json --packs packs.json --qs qs.json --costs tools/costs.json \
+    --keys keys.json --out vault.json [--drive-ids drive_ids.json]
+
+opps.json  : output of build_opps.py (open + watch from the newest Still Open tracker)
+packs.json : {"<pack folder name>": ["file", ...]} for every "University - Topic" folder in H:\\My Drive\\PhD
+drive_ids  : optional {"<pack folder name>": "<Google Drive folder id>"} for direct folder links
+No password is needed: the data is sealed to the public key in keys.json.
+"""
+import argparse, json, re, sys, os, datetime, unicodedata
+sys.path.insert(0, os.path.dirname(__file__))
+from vaultcrypto import seal
+from match_folders import match as match_folder
+from urllib.parse import quote
+
+def fold(s):
+    s = unicodedata.normalize('NFD', str(s or ''))
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower().replace('&', ' and ')
+    s = re.sub(r"[’'`.]", '', s)
+    s = re.sub(r'[^a-z0-9]+', ' ', s)
+    s = re.sub(r'\bthe\b', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+CTRY = {'USA': 'United States', 'United States of America': 'United States', 'UK': 'United Kingdom',
+        'Hong Kong': 'Hong Kong SAR China', 'Turkey': 'Türkiye', 'Czech Republic': 'Czechia'}
+ALIAS = {'ntnu': 'norwegian university of science and technology', 'tu delft': 'delft university of technology',
+         'university of adelaide': 'adelaide university', 'university of seville': 'universidad de sevilla',
+         'toulouse inp': 'institut national polytechnique de toulouse', 'kit': 'kit karlsruhe institute of technology',
+         'epfl': 'epfl ecole polytechnique federale de lausanne'}
+
+def qs_keys(n):
+    k = {fold(re.sub(r'\(.*?\)', ' ', n))}
+    k |= {fold(p) for p in re.findall(r'\((.*?)\)', n)}
+    k |= {fold(re.sub(r'\(.*?\)', ' ', p)) for p in re.split(r',| \| | - | – ', n)}
+    return [x for x in k if len(x) > 2]
+
+def opp_keys(n):
+    k = set()
+    for part in str(n).split('/'):
+        b = fold(re.sub(r'\(.*?\)', ' ', part)); k.add(ALIAS.get(b, b))
+        for p in re.findall(r'\((.*?)\)', part):
+            f = fold(p)
+            if len(f.split()) <= 3: k.add(ALIAS.get(f, f))
+    return [x for x in k if len(x) > 2]
+
+def make_qs_matcher(rows):
+    by = {}
+    for i, r in enumerate(rows):
+        by.setdefault(r[2], []).append((i, qs_keys(r[1])))
+    def m(name, country):
+        pool = by.get(CTRY.get(country, country), []); ok = opp_keys(name)
+        for i, ks in pool:
+            if any(o in ks for o in ok): return i
+        best = None
+        for i, ks in pool:
+            for o in ok:
+                for q in ks:
+                    if len(o) >= 10 and (q.startswith(o + ' ') or q.endswith(' ' + o) or (' ' + o + ' ') in q or (o in q and len(q) >= 10) or (q in o and len(q) >= 10)):
+                        s = abs(len(q) - len(o))
+                        if best is None or s < best[1]: best = (i, s)
+        return best[0] if best else -1
+    return m
+
+def rkey(r):
+    m = re.findall(r'\d+', str(r)); return int(m[0]) if m else 99999
+
+def referees(docs):
+    d = (docs or '').lower()
+    if re.search(r'no letters', d): return 'names'
+    if re.search(r'reference letters?|letters? of (reference|recommendation)|recommendation letters?|reference reports?', d):
+        return 'optional' if 'if available' in d else 'letters'
+    if re.search(r'referee|contact details of', d): return 'names'
+    if re.search(r'\breferences?\b', d): return 'check'
+    return 'none'
+
+def main():
+    ap = argparse.ArgumentParser()
+    for a in ('opps', 'packs', 'qs', 'costs', 'keys', 'out'): ap.add_argument('--' + a, required=True)
+    ap.add_argument('--drive-ids')
+    a = ap.parse_args()
+    opps = json.load(open(a.opps, encoding='utf-8'))
+    packs = {k: [f[0] if isinstance(f, list) else f for f in v] for k, v in json.load(open(a.packs, encoding='utf-8')).items()}
+    qs = json.load(open(a.qs, encoding='utf-8'))
+    costs = json.load(open(a.costs, encoding='utf-8'))
+    keys = json.load(open(a.keys))
+    ids = json.load(open(a.drive_ids, encoding='utf-8')) if a.drive_ids and os.path.exists(a.drive_ids) else {}
+    qm = make_qs_matcher(qs); folders = sorted(packs)
+
+    def place_cost(o, qi):
+        key = None
+        if qi >= 0: key = costs['place'].get(qs[qi][3] + ', ' + qs[qi][2])
+        if key:
+            approx = key.startswith('~'); k = key.lstrip('~'); v = costs['city'][k]
+            return dict(place=k.split(',')[0] + (' area' if approx else ''), basis='city', col=v[0], rent=v[1], plus=v[2])
+        c = CTRY.get(o['c'], o['c']); cn = costs['country_alias'].get(c, c); v = costs['country'].get(cn)
+        return dict(place=c + ' average', basis='country', col=v[0], rent=v[1], plus=v[2]) if v else None
+
+    def folder_info(o):
+        f = match_folder(o, folders)
+        if not f: return dict(folder=None, furl=None, files=[])
+        files = [x for x in packs[f] if not re.match(r'(\.~lock|~\$)', os.path.basename(x)) and not x.endswith('#')]
+        url = ('https://drive.google.com/drive/folders/' + ids[f]) if f in ids else ('https://drive.google.com/drive/search?q=' + quote('"' + f + '"'))
+        return dict(folder=f, furl=url, fdirect=f in ids, files=sorted(files))
+
+    def qsinfo(i):
+        return None if i < 0 else dict(r=qs[i][0], n=qs[i][1], k=rkey(qs[i][0]), city=qs[i][3])
+
+    out_open, out_watch, unlinked = [], [], []
+    for o in opps['open']:
+        qi = qm(o['u'], o['c'])
+        if qi < 0: unlinked.append(o['u'])
+        x = dict(o); x.update(qs=qsinfo(qi), cost=place_cost(o, qi), ref=referees(o.get('docs')), **folder_info(o))
+        out_open.append(x)
+    for o in opps.get('watch', []):
+        qi = qm(o['u'], o['c'])
+        x = dict(o); x.update(qs=qsinfo(qi), cost=place_cost(o, qi), **folder_info(dict(o, w=o.get('s', ''))))
+        out_watch.append(x)
+    built = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    payload = dict(built=built, source=opps.get('source'), source_date=opps.get('source_date'), open=out_open, watch=out_watch)
+    json.dump(seal(keys, payload, built), open(a.out, 'w'))
+    print(f"open={len(out_open)} watch={len(out_watch)} folders_linked={sum(1 for x in out_open if x['folder'])} "
+          f"direct_drive_links={sum(1 for x in out_open if x.get('fdirect'))} not_in_QS={len(unlinked)}")
+    for u in unlinked: print('NOT_IN_QS:', u)
+    for x in out_open:
+        if not x['folder']: print('NO_FOLDER:', x['u'])
+
+if __name__ == '__main__':
+    main()
