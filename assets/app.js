@@ -72,7 +72,7 @@ const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.
 const dayDiff = iso => { if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); return Math.round((new Date(y, m - 1, d) - today0()) / 864e5) };
 const fmtD = (iso, yr) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', yr ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'}) };
 const urg = o => o.dd == null ? 'roll' : o.dd < 0 ? 'past' : o.dd <= 14 ? 'u14' : o.dd <= 60 ? 'u60' : 'later';
-const UCV = {u14: '#ff5c8a', u60: '#ffd166', later: '#8fd3ff', roll: '#8aa4bf', past: '#22507c'}, URANK = {u14: 0, u60: 1, later: 2, roll: 3, past: 4};
+const UCV = {u14: '#d6336c', u60: '#f2b705', later: '#1f6fb2', roll: '#9aa8b4', past: '#dbe4eb'}, URANK = {u14: 0, u60: 1, later: 2, roll: 3, past: 4};
 const dleft = o => o.dd == null ? 'Rolling' : o.dd < 0 ? `Passed ${-o.dd} day${o.dd === -1 ? '' : 's'} ago` : o.dd === 0 ? 'Closes today' : o.dd === 1 ? '1 day left' : `${o.dd} days left`;
 const EU = new Set(['Netherlands','Belgium','Switzerland','Finland','Denmark','Germany','Sweden','Norway','France','Spain','Estonia','Italy','Austria','Ireland','Portugal','Poland','Czech Republic','Czechia','Iceland','Luxembourg','Greece','Slovenia','Hungary','Lithuania','Latvia']);
 const region = c => c === 'United Kingdom' ? 'UK' : ['USA', 'Canada', 'United States'].includes(c) ? 'North America' : ['Australia', 'New Zealand'].includes(c) ? 'Australia & NZ' : EU.has(c) ? 'Europe' : 'Other';
@@ -136,7 +136,7 @@ function drawSc() {
   const pos = new Map(), seen = new Map();
   pts.forEach(o => { let x = lx(o.cost.plus), y = o.qs ? ly(o.qs.k) : yBot + band / 2; const key = Math.round(x / 6) + ',' + Math.round(y / 6); const j = seen.get(key) || 0; seen.set(key, j + 1); if (j) { const a = j * 2.4, r = 5 + 3 * Math.sqrt(j); x += Math.cos(a) * r; y += Math.sin(a) * r } pos.set(o.i, [x, y]) });
   [...pts].sort((a, b) => URANK[urg(b)] - URANK[urg(a)]).forEach(o => { const [x, y] = pos.get(o.i), c = UCV[urg(o)], vh = o.f === 'Very high';
-    g += `<circle class="pt${o.i === selI ? ' sel' : ''}" data-i="${o.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${vh ? 7 : 6}" fill="${vh ? c : 'transparent'}" stroke="${vh ? '#0f3050' : c}" stroke-width="${vh ? 1 : 2.4}"/>` });
+    g += `<circle class="pt${o.i === selI ? ' sel' : ''}" data-i="${o.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${vh ? 7 : 6}" fill="${vh ? c : 'transparent'}" stroke="${vh ? '#ffffff' : c}" stroke-width="${vh ? 1 : 2.4}"/>` });
   const placed = [], lab = pts.filter(o => o.f === 'Very high' || (o.dd != null && o.dd <= 30)).sort((a, b) => URANK[urg(a)] - URANK[urg(b)] || (a.qs ? a.qs.k : 9999) - (b.qs ? b.qs.k : 9999));
   for (const o of lab) { const [x, y] = pos.get(o.i), t = short(o.u), w = t.length * 6.3; let ok = false;
     for (const [tx, an] of [[x + 10, 'start'], [x - 10, 'end']]) { const b = an === 'start' ? [tx, y - 8, tx + w, y + 6] : [tx - w, y - 8, tx, y + 6]; if (b[0] < m.l || b[2] > W - 4) continue; if (placed.some(p => !(b[2] < p[0] || b[0] > p[2] || b[3] < p[1] || b[1] > p[3]))) continue; if ([...pos.values()].some(([px, py]) => px > b[0] - 5 && px < b[2] + 5 && py > b[1] - 4 && py < b[3] + 4 && !(px === x && py === y))) continue; placed.push(b); g += `<text class="sl" x="${tx.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${an}">${esc(t)}</text>`; ok = true; break }
