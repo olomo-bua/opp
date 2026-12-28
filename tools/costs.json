@@ -269,6 +269,16 @@
 82.6,
 60.0,
 72.5
+],
+"Bristol, United Kingdom": [
+71.1,
+42.2,
+58.2
+],
+"Kitchener, Canada": [
+64.3,
+30.9,
+49.4
 ]
 },
 "place": {
@@ -316,7 +326,9 @@
 "Uppsala, Sweden": "Uppsala, Sweden",
 "Vancouver, Canada": "Vancouver, Canada",
 "Zürich, Switzerland": "Zurich, Switzerland",
-"Golden, United States": "~Denver, United States"
+"Golden, United States": "~Denver, United States",
+"Bath, United Kingdom": "~Bristol, United Kingdom",
+"Guelph, Canada": "~Kitchener, Canada"
 },
 "country": {
 "Bermuda": [
