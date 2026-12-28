@@ -84,6 +84,9 @@ const REFSHORT = {none: 'No referees', contacts: 'Contacts only', optional: 'Let
 const isLetters = o => o.ref === 'letters' || o.ref === 'check';
 const letterWarn = o => isLetters(o) && o.dd != null && o.dd >= 0 && o.dd <= 21;
 const stipTxt = o => { const s = o.stip; if (!s || !s.stated) return 'Stipend not stated'; if (s.usd == null) return `Stipend ${s.amt.toLocaleString('en-GB')} ${s.cur} a ${s.per}`; return `Stipend about ${s.mlocal.toLocaleString('en-GB')} ${s.cur}/month` + (s.band ? ` · ${s.band}` : '') };
+const ST = ['Not started', 'Drafting', 'Supervisor emailed', 'Ready to submit', 'Submitted', 'Interview', 'Offer', 'Rejected', 'Withdrawn', 'Not applying'];
+const status = o => (o.prog && o.prog['Status']) || 'Not started';
+const supTodo = o => o.supfirst && !(o.prog && o.prog['Supervisor contacted on']);
 const stipBand = o => o.stip && o.stip.stated && o.stip.band ? o.stip.band : 'none';
 const place = (el, box, x, y) => { el.style.display = 'block'; const tw = el.offsetWidth, th = el.offsetHeight, W = box.clientWidth, H = box.clientHeight; let lx = x + 14, ly = y - th / 2; if (lx + tw > W - 8) lx = x - 14 - tw; if (lx < 8) lx = 8; ly = Math.max(8, Math.min(H - th - 8, ly)); el.style.left = lx + 'px'; el.style.top = ly + 'px' };
 const costTxt = o => o.cost ? `Living ${o.cost.col.toFixed(0)} · rent ${o.cost.rent.toFixed(0)} (${o.cost.place})` : 'No cost data';
@@ -95,7 +98,7 @@ function start(data) {
   OPEN = D.open.map((o, i) => Object.assign(o, {i, dd: dayDiff(o.d), rg: region(o.c)}));
   LIVE = OPEN.filter(o => o.dd == null || o.dd >= 0);
   $('lock').hidden = true; $('app').hidden = false; watchIdle();
-  header(); refsum(); value(); money(); list(); watch(); loadMap();
+  header(); refsum(); pipeline(); value(); money(); list(); watch(); loadMap();
 }
 
 function header() {
@@ -162,6 +165,21 @@ function refsum() {
   $('refsum').innerHTML = `<h3>Referees at application</h3><div class="rbar">${REFORDER.filter(k => n[k]).map(k => `<span class="r-${k}" style="width:${(n[k] / tot * 100).toFixed(2)}%" title="${esc(REFSHORT[k])}: ${n[k]}"></span>`).join('')}</div><div class="rleg">${REFORDER.filter(k => n[k]).map(k => `<span><i class="r-${k}"></i>${esc(REFSHORT[k])}: <b>${n[k]}</b></span>`).join('')}</div>${warn.length ? `<p class="c" style="margin:8px 0 0"><b style="color:var(--pink)">Letters due within 21 days:</b> ${warn.map(o => esc(short(o.u)) + ' (' + o.dd + ' days)').join(', ')}</p>` : ''}`;
 }
 
+// ---------- pipeline ----------
+function progHtml(o) {
+  const p = o.prog || {}, bits = [`Status: <b>${esc(status(o))}</b>${p['Status date'] ? ' (' + esc(fmtD(p['Status date'], true)) + ')' : ''}`];
+  if (o.supfirst) bits.push(p['Supervisor contacted on'] ? `Supervisor contacted ${esc(fmtD(p['Supervisor contacted on'], true))}${p['Supervisor reply'] ? ', reply: ' + esc(p['Supervisor reply']) : ''}` : '<b style="color:#9a6a00">Contact the supervisor first; not recorded yet</b>');
+  if (isLetters(o)) bits.push(p['Referees asked on'] ? `Referees asked ${esc(fmtD(p['Referees asked on'], true))}${p['Letters confirmed'] ? ', letters: ' + esc(p['Letters confirmed']) : ''}` : '<b style="color:var(--pink)">Referees not asked yet</b>');
+  if (p['Notes']) bits.push('Notes: ' + esc(p['Notes']));
+  return bits.join('<br>') + '<br><span class="c">Update these in 00_Application_Progress.xlsx in your PhD folder.</span>';
+}
+function pipeline() {
+  const n = {}; ST.forEach(t => n[t] = 0); LIVE.forEach(o => n[status(o)] = (n[status(o)] || 0) + 1);
+  const sup = LIVE.filter(supTodo).length, ask = LIVE.filter(o => isLetters(o) && !(o.prog && o.prog['Referees asked on'])).length;
+  $('pipe').innerHTML = `<h3>Your applications</h3><div class="pipe">${ST.filter(t => n[t] || ['Not started', 'Drafting', 'Submitted', 'Interview', 'Offer'].includes(t)).map(t => `<button type="button" data-s="${esc(t)}" aria-pressed="false"><b>${n[t]}</b><span>${esc(t)}</span></button>`).join('')}</div><p class="c" style="margin:8px 0 0">${sup} positions say to contact the supervisor first and have no contact recorded; ${ask} need referee letters and have no request recorded.</p>`;
+  $('pipe').onclick = e => { const b = e.target.closest('button[data-s]'); if (!b) return; pstat.value = pstat.value === b.dataset.s ? '' : b.dataset.s; $('pipe').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === pstat.value)); list(); $('list').scrollIntoView({behavior: rm() ? 'auto' : 'smooth'}) };
+}
+
 // ---------- stipend vs living cost ----------
 function stipDetail(o) {
   const s = o.stip; if (!s || !s.stated) return 'Not stated in the tracker yet; the weekly run looks it up.';
@@ -187,6 +205,8 @@ function money() {
 
 // ---------- list ----------
 let pfit = 'all';
+const pstat = $('pstat'), psup = $('psup');
+ST.forEach(t => pstat.insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`));
 const preg = $('preg'), pwin = $('pwin'), pref = $('pref'), psort = $('psort'), ppast = $('ppast'), pq = $('pq'), olist = $('olist');
 const linkHtml = o => (o.l || []).map(l => { const u = l.u && safeUrl(l.u); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l.t)}</a>` : esc(l.t) }).join(' · ');
 const folderHtml = o => { if (!o.folder) return '<span class="chip nofold">No application folder yet</span>'; const u = safeUrl(o.furl);
@@ -196,14 +216,14 @@ function list() {
   const dl = (a, b) => (a.dd == null ? 1e5 : a.dd < 0 ? 2e5 - a.dd : a.dd) - (b.dd == null ? 1e5 : b.dd < 0 ? 2e5 - b.dd : b.dd);
   const srt = {nl: (a, b) => (isLetters(a) ? 1 : 0) - (isLetters(b) ? 1 : 0) || dl(a, b), d: (a, b) => (a.dd == null ? 1e5 : a.dd < 0 ? 2e5 - a.dd : a.dd) - (b.dd == null ? 1e5 : b.dd < 0 ? 2e5 - b.dd : b.dd) || (a.f === 'Very high' ? 0 : 1) - (b.f === 'Very high' ? 0 : 1),
     q: (a, b) => (a.qs ? a.qs.k : 9999) - (b.qs ? b.qs.k : 9999), s: (a, b) => ((b.stip && b.stip.ratio) || 0) - ((a.stip && a.stip.ratio) || 0), ca: (a, b) => (a.cost ? a.cost.plus : 999) - (b.cost ? b.cost.plus : 999), ra: (a, b) => (a.cost ? a.cost.rent : 999) - (b.cost ? b.cost.rent : 999)}[psort.value];
-  const L = OPEN.filter(o => (showP || o.dd == null || o.dd >= 0) && (pfit === 'all' || o.f === pfit) && (!preg.value || o.rg === preg.value) && (!win || (win === 'roll' ? o.dd == null : (o.dd != null && o.dd >= 0 && o.dd <= +win))) && (!rf || (rf === 'noletters' ? !isLetters(o) : (o.ref === rf || (rf === 'contacts' && o.ref === 'names')))) && (!s || (o.u + ' ' + o.c + ' ' + o.p + ' ' + o.w + ' ' + (o.folder || '')).toLowerCase().includes(s))).sort((a, b) => srt(a, b) || a.u.localeCompare(b.u));
+  const L = OPEN.filter(o => (showP || o.dd == null || o.dd >= 0) && (pfit === 'all' || o.f === pfit) && (!preg.value || o.rg === preg.value) && (!win || (win === 'roll' ? o.dd == null : (o.dd != null && o.dd >= 0 && o.dd <= +win))) && (!pstat.value || status(o) === pstat.value) && (!psup.value || (psup.value === 'first' ? o.supfirst : supTodo(o))) && (!rf || (rf === 'noletters' ? !isLetters(o) : (o.ref === rf || (rf === 'contacts' && o.ref === 'names')))) && (!s || (o.u + ' ' + o.c + ' ' + o.p + ' ' + o.w + ' ' + (o.folder || '')).toLowerCase().includes(s))).sort((a, b) => srt(a, b) || a.u.localeCompare(b.u));
   $('pcnt').textContent = `${L.length} shown of ${LIVE.length} open`;
-  olist.innerHTML = L.length ? L.map(o => `<details class="op" id="op${o.i}" data-i="${o.i}"><summary><div class="dl"><b>${o.d ? esc(fmtD(o.d)) : '—'}</b><span class="dleft ${urg(o)}">${esc(dleft(o))}</span></div><div class="ti"><strong>${esc(o.u)}</strong> <span class="cy">${esc(o.c)}</span><div class="pj">${esc(o.p)}</div><div class="chips"><span class="chip q">${o.qs ? 'QS ' + esc(o.qs.r) : 'Not QS-ranked'}</span><span class="chip cost">${esc(costTxt(o))}</span><span class="chip ${REF[o.ref][1]}">${esc(REF[o.ref][0])}</span>${letterWarn(o) ? `<span class="chip warn">Letters due in ${o.dd} days</span>` : ''}<span class="chip s-${stipBand(o)}">${esc(stipTxt(o))}</span>${o.folder ? '' : '<span class="chip nofold">No folder yet</span>'}</div></div><div class="ft"><span class="fit${o.f === 'Very high' ? ' vh' : ''}">${esc(o.f)}</span><span class="pk${/^yes/i.test(o.pk) ? '' : ' no'}">${/^yes/i.test(o.pk) ? 'Pack ready' : 'Pack: partly'}</span></div></summary><div class="body"><dl><dt>Why it fits</dt><dd>${esc(o.w)}</dd><dt>Deadline and next action</dt><dd>${esc(o.a)}</dd><dt>Referees</dt><dd><b>${esc(REF[o.ref][0])}.</b> ${esc(o.refn || o.refx || '')}${letterWarn(o) ? ` <b style="color:var(--pink)">The deadline is ${o.dd} days away: ask your referees today or treat this one as a stretch.</b>` : ''}</dd><dt>Stipend</dt><dd>${stipDetail(o)}</dd><dt>Documents needed</dt><dd>${esc(o.docs)}</dd>${/^yes/i.test(o.pk) ? '' : `<dt>Pack status</dt><dd>${esc(o.pk)}</dd>`}<dt>Application folder</dt><dd>${folderHtml(o)}</dd><dt>Ranking and living costs</dt><dd>${o.qs ? `QS 2027 world rank ${esc(o.qs.r)} (${esc(o.qs.n)}).` : 'Not in the QS 2027 world ranking.'} ${o.cost ? `Cost of living ${o.cost.col.toFixed(1)}, rent ${o.cost.rent.toFixed(1)}, together ${o.cost.plus.toFixed(1)} on Numbeo's index (New York City = 100), for ${esc(o.cost.place)}.` : ''}</dd><dt>Advert</dt><dd>${linkHtml(o)}</dd></dl></div></details>`).join('') : '<p class="empty">No positions match these filters.</p>';
+  olist.innerHTML = L.length ? L.map(o => `<details class="op" id="op${o.i}" data-i="${o.i}"><summary><div class="dl"><b>${o.d ? esc(fmtD(o.d)) : '—'}</b><span class="dleft ${urg(o)}">${esc(dleft(o))}</span></div><div class="ti"><strong>${esc(o.u)}</strong> <span class="cy">${esc(o.c)}</span><div class="pj">${esc(o.p)}</div><div class="chips"><span class="chip q">${o.qs ? 'QS ' + esc(o.qs.r) : 'Not QS-ranked'}</span><span class="chip cost">${esc(costTxt(o))}</span><span class="chip st st-${esc(status(o))}">${esc(status(o))}</span>${supTodo(o) ? '<span class="chip sup">Contact supervisor first</span>' : ''}<span class="chip ${REF[o.ref][1]}">${esc(REF[o.ref][0])}</span>${letterWarn(o) ? `<span class="chip warn">Letters due in ${o.dd} days</span>` : ''}<span class="chip s-${stipBand(o)}">${esc(stipTxt(o))}</span>${o.folder ? '' : '<span class="chip nofold">No folder yet</span>'}</div></div><div class="ft"><span class="fit${o.f === 'Very high' ? ' vh' : ''}">${esc(o.f)}</span><span class="pk${/^yes/i.test(o.pk) ? '' : ' no'}">${/^yes/i.test(o.pk) ? 'Pack ready' : 'Pack: partly'}</span></div></summary><div class="body"><dl><dt>Why it fits</dt><dd>${esc(o.w)}</dd><dt>Deadline and next action</dt><dd>${esc(o.a)}</dd><dt>Your progress</dt><dd>${progHtml(o)}</dd><dt>Referees</dt><dd><b>${esc(REF[o.ref][0])}.</b> ${esc(o.refn || o.refx || '')}${letterWarn(o) ? ` <b style="color:var(--pink)">The deadline is ${o.dd} days away: ask your referees today or treat this one as a stretch.</b>` : ''}</dd><dt>Stipend</dt><dd>${stipDetail(o)}</dd><dt>Documents needed</dt><dd>${esc(o.docs)}</dd>${/^yes/i.test(o.pk) ? '' : `<dt>Pack status</dt><dd>${esc(o.pk)}</dd>`}<dt>Application folder</dt><dd>${folderHtml(o)}</dd><dt>Ranking and living costs</dt><dd>${o.qs ? `QS 2027 world rank ${esc(o.qs.r)} (${esc(o.qs.n)}).` : 'Not in the QS 2027 world ranking.'} ${o.cost ? `Cost of living ${o.cost.col.toFixed(1)}, rent ${o.cost.rent.toFixed(1)}, together ${o.cost.plus.toFixed(1)} on Numbeo's index (New York City = 100), for ${esc(o.cost.place)}.` : ''}</dd><dt>Advert</dt><dd>${linkHtml(o)}</dd></dl></div></details>`).join('') : '<p class="empty">No positions match these filters.</p>';
 }
-function openRow(i) { if (![...olist.querySelectorAll('.op')].some(el => +el.dataset.i === i)) { pfit = 'all'; document.querySelectorAll('.seg button[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all')); [preg, pwin, pref, pq].forEach(x => x.value = ''); list() }
+function openRow(i) { if (![...olist.querySelectorAll('.op')].some(el => +el.dataset.i === i)) { pfit = 'all'; document.querySelectorAll('.seg button[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all')); [preg, pwin, pref, pq, pstat, psup].forEach(x => x.value = ''); list() }
   const el = $('op' + i); if (!el) return; el.open = true; selI = i; drawSc(); el.scrollIntoView({behavior: rm() ? 'auto' : 'smooth', block: 'start'}) }
 document.querySelectorAll('.seg button[data-f]').forEach(b => b.onclick = () => { pfit = b.dataset.f; document.querySelectorAll('.seg button[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list() });
-[preg, pwin, pref, psort, ppast].forEach(x => x.onchange = list); pq.oninput = list;
+[preg, pwin, pref, psort, ppast, pstat, psup].forEach(x => x.onchange = list); pq.oninput = list;
 olist.addEventListener('toggle', e => { const el = e.target; if (el.open) { selI = +el.dataset.i; drawSc(); wsel = OPEN[selI].ll ? OPEN[selI].ll.join(',') : null; wrender() } }, true);
 
 function watch() {

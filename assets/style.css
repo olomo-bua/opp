@@ -125,3 +125,11 @@ section+section,footer{border-top:1px solid var(--line)}
 .br .bm{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .br .bv2{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;font-size:13.5px;text-align:right}
 @media(max-width:640px){.br{grid-template-columns:minmax(0,1fr) auto}.br .bt{grid-column:1/-1;grid-row:2}}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.pipe button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;min-height:44px}
+.pipe button b{display:block;font-size:22px;line-height:1.1}.pipe button span{font-size:12.5px;color:var(--mute)}
+.pipe button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.st{color:var(--ink);background:var(--card)}.chip.st-Submitted,.chip.st-Interview,.chip.st-Offer{color:#fff;background:#1f6fb2;border-color:#1f6fb2}.chip.st-Rejected,.chip.st-Withdrawn,.chip.st-Not\ applying{color:var(--mute)}
+.chip.sup{color:#9a6a00;border-color:#f2b705}

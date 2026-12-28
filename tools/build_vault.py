@@ -86,6 +86,11 @@ def referee_code(refx, docs):
     r = referees(docs)
     return {'letters': 'letters', 'optional': 'optional', 'names': 'contacts', 'none': 'none'}.get(r, 'check')
 
+def supervisor_first(o):
+    t = (o.get('docs', '') + ' ' + o.get('a', '')).lower()
+    if re.search(r"do not contact (faculty|supervisor)", t): return False
+    return bool(re.search(r"(contact|email|secure|e-mail)[^.;]{0,25}supervisor|supervisor support required|eoi form to supervisor|align[^.;]{0,30}supervisor|contact prof|email prof|email dr|contact dr", t))
+
 def stipend(stp, cost, costs):
     """Monthly stipend in USD and a comparison with local living + rent (Numbeo indices x New York baseline)."""
     try: amt = float(stp.get('a')) if stp and stp.get('a') not in (None, '') else None
@@ -110,6 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ('opps', 'packs', 'qs', 'costs', 'keys', 'out'): ap.add_argument('--' + a, required=True)
     ap.add_argument('--drive-ids')
+    ap.add_argument('--progress', help='00_Application_Progress.xlsx (staged copy); optional')
     a = ap.parse_args()
     opps = json.load(open(a.opps, encoding='utf-8'))
     packs = {k: [f[0] if isinstance(f, list) else f for f in v] for k, v in json.load(open(a.packs, encoding='utf-8')).items()}
@@ -118,6 +124,8 @@ def main():
     keys = json.load(open(a.keys))
     ids = json.load(open(a.drive_ids, encoding='utf-8')) if a.drive_ids and os.path.exists(a.drive_ids) else {}
     qm = make_qs_matcher(qs); folders = sorted(packs)
+    from progress import read_progress, key as pkey
+    prog = read_progress(a.progress) if a.progress else {}
 
     def place_cost(o, qi):
         key = None
@@ -143,7 +151,7 @@ def main():
         qi = qm(o['u'], o['c'])
         if qi < 0: unlinked.append(o['u'])
         cst = place_cost(o, qi)
-        x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), **folder_info(o))
+        x = dict(o); x.update(qs=qsinfo(qi), cost=cst, ref=referee_code(o.get('refx'), o.get('docs')), stip=stipend(o.get('stp'), cst, costs), prog=prog.get(pkey(o), {}), supfirst=supervisor_first(o), **folder_info(o))
         out_open.append(x)
     for o in opps.get('watch', []):
         qi = qm(o['u'], o['c'])
