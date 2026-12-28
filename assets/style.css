@@ -141,3 +141,5 @@ section+section,footer{border-top:1px solid var(--line)}
 .sb{display:grid;grid-template-columns:9.5em minmax(60px,1fr) 3.2em;gap:4px 10px;align-items:center;font-size:13px}
 .sb .sbt{height:9px;background:var(--card);border-radius:5px;overflow:hidden}.sb .sbt div{height:100%;background:var(--sky)}
 .sb b{text-align:right;font-variant-numeric:tabular-nums}.sb em{grid-column:2/4;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:-3px}
+
+.chip.pk2{color:#d6336c;border-color:#d6336c;background:#fff}
