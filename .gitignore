@@ -6,3 +6,5 @@ drive_ids.json
 __pycache__/
 coords.json
 vault_inputs/
+pack_check.json
+progress_new.xlsx
