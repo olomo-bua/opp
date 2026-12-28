@@ -4,3 +4,5 @@ packs.json
 drive_ids.json
 *.xlsx
 __pycache__/
+coords.json
+vault_inputs/
